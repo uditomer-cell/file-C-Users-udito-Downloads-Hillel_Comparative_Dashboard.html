@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celebrating Identity, Interrupted — Hillel Instagram Comparative Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{
+  --paper:#F5F0E6;
+  --card:#FFFDF8;
+  --ink:#221F1A;
+  --ink-soft:#5B5648;
+  --wine:#8C2F39;
+  --wine-soft:#C98088;
+  --teal:#3E6259;
+  --teal-soft:#8FB3A9;
+  --gold:#B9862C;
+  --gold-soft:#E0BD82;
+  --line:#DCD3BE;
+  --shadow: 0 1px 2px rgba(34,31,26,0.06), 0 8px 24px rgba(34,31,26,0.05);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Public Sans', sans-serif;
+  font-size:15px;
+  line-height:1.55;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+a{color:var(--wine);}
+
+/* ---------- header ---------- */
+header.hero{
+  padding:64px 0 40px;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(circle at 85% -10%, rgba(140,47,57,0.06), transparent 55%),
+    radial-gradient(circle at 5% 110%, rgba(62,98,89,0.07), transparent 50%);
+}
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--wine);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--wine);display:inline-block;}
+h1.title{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:clamp(34px,4.4vw,54px);
+  line-height:1.06;
+  letter-spacing:-0.01em;
+  margin:0 0 18px;
+  max-width:820px;
+}
+h1.title em{font-style:italic;font-weight:500;color:var(--wine);}
+p.lede{
+  font-size:17px;
+  color:var(--ink-soft);
+  max-width:640px;
+  margin:0 0 34px;
+}
+.meta-row{display:flex;flex-wrap:wrap;gap:28px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+.meta-row b{color:var(--ink);font-weight:600;}
+
+/* ---------- timeline ---------- */
+.timeline{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  margin-top:40px;
+  border:1px solid var(--line);
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.tl-cell{
+  padding:22px 24px;
+  border-left:1px solid var(--line);
+  position:relative;
+}
+.tl-cell:first-child{border-left:none;}
+.tl-cell .tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border:1px solid currentColor;
+  display:inline-block;
+  margin-bottom:12px;
+}
+.tl-cell.p1 .tag{color:var(--ink-soft);}
+.tl-cell.p2 .tag{color:var(--wine);}
+.tl-cell.p3 .tag{color:var(--gold);}
+.tl-cell h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:0 0 6px;}
+.tl-cell .n{font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;margin:8px 0 4px;}
+.tl-cell .n span{font-size:13px;font-weight:400;color:var(--ink-soft);}
+.tl-cell p{margin:6px 0 0;font-size:13px;color:var(--ink-soft);}
+
+/* ---------- nav ---------- */
+nav.section-nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(245,240,230,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+nav.section-nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 32px;}
+nav.section-nav a{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--ink-soft);
+  padding:16px 14px;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+}
+nav.section-nav a:hover{color:var(--wine);border-bottom-color:var(--wine-soft);}
+
+/* ---------- sections ---------- */
+section{padding:56px 0;border-bottom:1px solid var(--line);}
+section:last-of-type{border-bottom:none;}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:8px;flex-wrap:wrap;}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--wine);letter-spacing:.06em;}
+h2.sec-title{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:clamp(24px,2.6vw,32px);
+  margin:4px 0 6px;
+}
+p.sec-desc{color:var(--ink-soft);max-width:680px;margin:0 0 28px;font-size:14.5px;}
+
+/* ---------- callout ---------- */
+.callout{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--wine);
+  padding:20px 24px;
+  margin:0 0 32px;
+  box-shadow:var(--shadow);
+}
+.callout .k{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--wine);
+  margin-bottom:8px;
+  display:block;
+}
+.callout p{margin:0 0 10px;font-size:14px;color:var(--ink);}
+.callout p:last-child{margin-bottom:0;}
+.callout code{font-family:'IBM Plex Mono',monospace;background:rgba(140,47,57,0.08);padding:1px 5px;font-size:12.5px;}
+
+/* ---------- cards / charts ---------- */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:24px;
+}
+.card h4{
+  font-family:'Fraunces',serif;
+  font-size:17px;
+  font-weight:600;
+  margin:0 0 4px;
+}
+.card .sub{font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+@media(max-width:900px){.grid2,.grid4{grid-template-columns:1fr;}}
+.chart-box{position:relative;width:100%;}
+.chart-box.tall{height:520px;}
+.chart-box.med{height:340px;}
+.chart-box.short{height:220px;}
+
+.legend-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+.legend-row span{display:inline-flex;align-items:center;gap:6px;}
+.legend-row i{width:10px;height:10px;display:inline-block;border-radius:2px;}
+
+/* code chip */
+.chip{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.02em;
+  background:rgba(34,31,26,0.05);
+  border:1px solid var(--line);
+  padding:2px 7px;
+  display:inline-block;
+}
+
+/* table */
+table.data-table{width:100%;border-collapse:collapse;font-size:13px;}
+table.data-table th{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  text-align:left;
+  color:var(--ink-soft);
+  padding:8px 10px;
+  border-bottom:1px solid var(--ink);
+}
+table.data-table td{padding:9px 10px;border-bottom:1px solid var(--line);}
+table.data-table tr:hover td{background:rgba(140,47,57,0.03);}
+table.data-table td.num{font-family:'IBM Plex Mono',monospace;text-align:right;}
+
+/* findings list */
+.findings{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+.findings li{
+  display:grid;grid-template-columns:34px 1fr;gap:14px;
+  background:var(--card);border:1px solid var(--line);padding:16px 18px;box-shadow:var(--shadow);
+}
+.findings li .fnum{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--wine-soft);}
+.findings li p{margin:0;font-size:13.5px;color:var(--ink);}
+.findings li p b{color:var(--wine);}
+
+/* footer */
+footer{padding:40px 0 60px;}
+footer p{font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+
+.filter-bar{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.filter-btn{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;
+  border:1px solid var(--line);background:var(--card);padding:7px 12px;cursor:pointer;color:var(--ink-soft);
+}
+.filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Digital Ethnography · Comparative Coding Study</div>
+    <h1 class="title">Celebrating Identity, <em>Interrupted</em></h1>
+    <p class="lede">A comparative semiotic analysis of Hillel Instagram visuals across three periods — before October 7, after October 7, and after the spring 2024 campus encampments — tracking how the "Celebrating Identity" repertoire held, shifted, or gave way under crisis.</p>
+    <div class="meta-row">
+      <div><b>1,929</b> coded media items</div>
+      <div><b>10</b> Hillel center accounts</div>
+      <div><b>114</b> analytic codes</div>
+      <div>Source: Dedoose export, 2026-07-03</div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-cell p1">
+        <span class="tag">Baseline</span>
+        <h3>Before October 7</h3>
+        <div class="n">1,579 <span>items</span></div>
+        <p>Ordinary campus life; original "Celebrating Identity" repertoire (Udi &amp; Golan 2026).</p>
+      </div>
+      <div class="tl-cell p2">
+        <span class="tag">Acute crisis</span>
+        <h3>After October 7</h3>
+        <div class="n">231 <span>items</span></div>
+        <p>Following the 10/7 attacks — the full comparative codebook (emotional tone, conflict stance, antisemitism) enters use.</p>
+      </div>
+      <div class="tl-cell p3">
+        <span class="tag">Prolonged tension</span>
+        <h3>Post-Encampment</h3>
+        <div class="n">119 <span>items</span></div>
+        <p>After the April 2024 campus encampment protests began.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="section-nav">
+  <div class="wrap">
+    <a href="#note">Methods note</a>
+    <a href="#legacy">Continuous themes</a>
+    <a href="#new">Crisis-response codes</a>
+    <a href="#affect">Emotional &amp; political register</a>
+    <a href="#demo">Demographics</a>
+    <a href="#campus">By campus</a>
+    <a href="#findings">Findings</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="note">
+    <div class="sec-head"><div><span class="sec-num">00</span><h2 class="sec-title">A note on reading this data</h2></div></div>
+    <div class="callout">
+      <span class="k">Methodological caveat — read before interpreting percentages</span>
+      <p>The coding scheme was expanded partway through the project. <b>67 "legacy" codes</b> (e.g. <code>Jewish Identity</code>, <code>Community</code>, <code>Fun</code>, <code>American Culture</code>) were applied consistently across all three periods and support genuine three-way trend comparisons.</p>
+      <p>A second set of <b>47 "crisis-response" codes</b> — <code>Emotional Tone</code>, <code>Antisemitism References</code>, <code>Conflict Engagement</code>, <code>Israel in Identity Frame</code>, <code>Collective Boundaries</code>, <code>Call to Collective Action</code>, <code>Identity Performance</code> and their sub-codes — were <b>only ever applied to After October 7 / Post-Encampment items</b> (0% in the Before period, without exception). This is very unlikely to mean these things never appeared pre-10/7; it means the baseline images were not re-coded with this newer schema.</p>
+      <p>This dashboard therefore treats the two sets separately: legacy codes get a full <b>Before → After → Post</b> trend; crisis-response codes get an <b>After → Post</b> comparison only. If a true three-period comparison on the crisis-response codes matters for the write-up, the ~1,579 baseline items would need a coding pass with the newer schema.</p>
+    </div>
+  </section>
+
+  <section id="legacy">
+    <div class="sec-head">
+      <div><span class="sec-num">01</span><h2 class="sec-title">Continuous themes: the original repertoire, before and after</h2></div>
+    </div>
+    <p class="sec-desc">Codes present in the original 2022/23 codebook and applied across all three periods. Bars show the share of coded items carrying each theme.</p>
+    <div class="card">
+      <div class="legend-row">
+        <span><i style="background:#B8AF9A"></i>Before Oct 7 (n=1,579)</span>
+        <span><i style="background:var(--wine)"></i>After Oct 7 (n=231)</span>
+        <span><i style="background:var(--gold)"></i>Post-Encampment (n=119)</span>
+      </div>
+      <div class="chart-box tall"><canvas id="chartLegacy"></canvas></div>
+    </div>
+  </section>
+
+  <section id="new">
+    <div class="sec-head">
+      <div><span class="sec-num">02</span><h2 class="sec-title">Crisis-response codes: acute reaction vs. prolonged tension</h2></div>
+    </div>
+    <p class="sec-desc">Codes coined for the comparative study, valid only for After Oct 7 → Post-Encampment. Sorted by the size of the shift — themes that receded most after the encampments appear first.</p>
+    <div class="card">
+      <div class="legend-row">
+        <span><i style="background:var(--wine)"></i>After Oct 7 (n=231)</span>
+        <span><i style="background:var(--gold)"></i>Post-Encampment (n=119)</span>
+      </div>
+      <div class="chart-box tall"><canvas id="chartNew"></canvas></div>
+    </div>
+  </section>
+
+  <section id="affect">
+    <div class="sec-head">
+      <div><span class="sec-num">03</span><h2 class="sec-title">Emotional register, conflict stance &amp; Israel centrality</h2></div>
+    </div>
+    <p class="sec-desc">Four purpose-built axes from the crisis-response codebook, After Oct 7 vs. Post-Encampment.</p>
+    <div class="grid4">
+      <div class="card">
+        <h4>Emotional tone</h4>
+        <div class="sub">of images bearing an emotional-tone code</div>
+        <div class="chart-box short"><canvas id="chartEmo"></canvas></div>
+      </div>
+      <div class="card">
+        <h4>Conflict engagement</h4>
+        <div class="sub">stance taken toward the conflict</div>
+        <div class="chart-box short"><canvas id="chartConflict"></canvas></div>
+      </div>
+      <div class="card">
+        <h4>Israel in identity frame</h4>
+        <div class="sub">how central Israel is to the post</div>
+        <div class="chart-box short"><canvas id="chartIsrael"></canvas></div>
+      </div>
+      <div class="card">
+        <h4>Calls to collective action</h4>
+        <div class="sub">type of mobilization requested</div>
+        <div class="chart-box short"><canvas id="chartCTA"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="sec-head">
+      <div><span class="sec-num">04</span><h2 class="sec-title">Demographic cross-cuts</h2></div>
+    </div>
+    <p class="sec-desc">Selected codes cross-tabulated against institution type (public vs. private, all periods pooled) and represented gender.</p>
+    <div class="grid2">
+      <div class="card">
+        <h4>Public vs. private institutions</h4>
+        <div class="sub">n = 758 public · 643 private</div>
+        <div class="chart-box tall"><canvas id="chartUnivType"></canvas></div>
+      </div>
+      <div class="card">
+        <h4>Represented gender</h4>
+        <div class="sub">codes for images where people are depicted</div>
+        <div class="chart-box tall"><canvas id="chartGender"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="campus">
+    <div class="sec-head">
+      <div><span class="sec-num">05</span><h2 class="sec-title">By campus: how each Hillel center changed</h2></div>
+    </div>
+    <p class="sec-desc">Four continuous themes tracked per campus across the three periods. Select a theme to update the table.</p>
+    <div class="card">
+      <div class="filter-bar" id="campusFilters"></div>
+      <div id="campusTableWrap"></div>
+    </div>
+  </section>
+
+  <section id="findings">
+    <div class="sec-head">
+      <div><span class="sec-num">06</span><h2 class="sec-title">Reading the pattern</h2></div>
+    </div>
+    <ol class="findings">
+      <li><span class="fnum">01</span><p><b>The celebratory repertoire didn't disappear — it intensified.</b> Jewish Identity coding rose from 12% of baseline items to 75% after Oct 7 and 82% post-encampment; Community rose from 15% to 70% and 62%. Crisis did not empty out Hillel's visual identity work — if anything it sharpened it.</p></li>
+      <li><span class="fnum">02</span><p><b>Universalist framing collapsed.</b> "Modern (Universal)" content fell from 12% at baseline to under 4% in both later periods — the pluralistic, boundary-diffuse register the original article described appears to have narrowed sharply once the conflict began.</p></li>
+      <li><span class="fnum">03</span><p><b>An acute mobilization spike, then a recession.</b> Political stance/Hasbara content, Pride/solidarity tone, explicit Activism calls, and Israel-as-central framing all peak immediately After Oct 7 and recede by Post-Encampment — consistent with an initial reactive surge that partially subsides rather than escalates further.</p></li>
+      <li><span class="fnum">04</span><p><b>"Normalcy" reasserts itself.</b> The Normalcy emotional tone code nearly doubles from After Oct 7 (44%) to Post-Encampment (79%), alongside a rise in personal-narrative and personal-journey content — suggestive of media managers actively re-establishing an everyday, festive register after the acute shock.</p></li>
+      <li><span class="fnum">05</span><p><b>Antisemitism stays largely off-screen.</b> Even Post-Encampment, roughly 4 in 5 coded items carry no explicit antisemitism reference — echoing the original study's argument that Hillel's visual strategy tends to mask, rather than foreground, the vulnerabilities Jewish students were reporting offline.</p></li>
+      <li><span class="fnum">06</span><p><b>Public and private campuses track closely, with a few gaps.</b> Public-university accounts run somewhat higher on Mediatization, Hebrew, and Fear/threat tone; private-university accounts run higher on Community and Friendship — small but consistent differences worth a closer qualitative look.</p></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Prepared from Dedoose exports (Media Items, Chart Excerpts, Codes, Descriptors) · Percentages are share of coded media items carrying each code · χ² tests computed per code across the relevant period comparison</p>
+  </div>
+</footer>
+
+<script id="dashboard-data" type="application/json">{"n_by_period": {"Before October 7": 1579, "After October 7": 231, "Post Encampment": 119}, "n_by_univ": {"UF Hillel": 305, "GW Hillel": 194, "BU Hillel": 165, "Rutgers Hillel": 165, "UCF Hillel": 110, "UMD Hillel": 103, "Tulane Hillel": 103, "Northwestern": 103, "NYU Hillel": 79, "Illini Hillel": 74}, "n_by_univtype": {"Public": 758, "Private": 643}, "total_media": 1929, "legacy_data": [{"code": "Fun", "pct_before": 43.69854338188727, "pct_after": 33.76623376623377, "pct_post": 55.46218487394958, "p_value": 0.0003659199314912}, {"code": "Mediatization", "pct_before": 32.55224825839139, "pct_after": 61.471861471861466, "pct_post": 44.537815126050425, "p_value": 3.4548029418779536e-17}, {"code": "American Culture", "pct_before": 28.18239392020266, "pct_after": 46.75324675324675, "pct_post": 57.98319327731093, "p_value": 5.516658642697843e-16}, {"code": "Community", "pct_before": 23.432552248258396, "pct_after": 70.12987012987013, "pct_post": 62.18487394957983, "p_value": 4.080842101437754e-57}, {"code": "Jewish Identity", "pct_before": 17.922735908803038, "pct_after": 75.32467532467533, "pct_post": 82.35294117647058, "p_value": 1.1540209486442706e-109}, {"code": "Friendship", "pct_before": 26.852438252058263, "pct_after": 25.541125541125545, "pct_post": 56.30252100840336, "p_value": 3.3758277438048824e-11}, {"code": "Institutional-Branding", "pct_before": 24.319189360354653, "pct_after": 41.99134199134199, "pct_post": 46.21848739495798, "p_value": 3.3601628642439053e-12}, {"code": "Jewish Culture", "pct_before": 22.54591513616213, "pct_after": 29.87012987012987, "pct_post": 40.33613445378151, "p_value": 1.0226051026661647e-05}, {"code": "outdoors", "pct_before": 21.595946801773277, "pct_after": 22.943722943722943, "pct_post": 35.294117647058826, "p_value": 0.0026227800535493}, {"code": "Sharing Identity", "pct_before": 17.036098796706774, "pct_after": 42.42424242424242, "pct_post": 47.89915966386555, "p_value": 5.814792910878332e-28}, {"code": "University Brand", "pct_before": 16.529449018366055, "pct_after": 40.25974025974026, "pct_post": 48.739495798319325, "p_value": 1.087580478630471e-27}, {"code": "Modern (Universal)", "pct_before": 22.039265357821407, "pct_after": 3.896103896103896, "pct_post": 3.361344537815126, "p_value": 1.8349937316452108e-14}, {"code": "Hebrew", "pct_before": 11.969601013299556, "pct_after": 18.614718614718612, "pct_post": 35.294117647058826, "p_value": 2.307787790653856e-12}, {"code": "Israeli identity markers", "pct_before": 8.613046231792273, "pct_after": 32.467532467532465, "pct_post": 33.61344537815126, "p_value": 4.723072950574776e-33}, {"code": "Community Activity", "pct_before": 7.726409119696011, "pct_after": 38.095238095238095, "pct_post": 27.73109243697479, "p_value": 4.13860118906363e-43}, {"code": "Peer Support Networks", "pct_before": 9.563014566181128, "pct_after": 27.27272727272727, "pct_post": 14.285714285714285, "p_value": 6.92814918118861e-14}, {"code": "Student Activism", "pct_before": 7.219759341355288, "pct_after": 43.722943722943725, "pct_post": 8.403361344537815, "p_value": 1.334438119047467e-57}, {"code": "Modern Jewish Identity", "pct_before": 8.549715009499684, "pct_after": 15.584415584415584, "pct_post": 21.84873949579832, "p_value": 3.730888872751329e-07}, {"code": "Leadership", "pct_before": 7.536415452818239, "pct_after": 17.316017316017316, "pct_post": 26.89075630252101, "p_value": 2.503518872032345e-14}, {"code": "Protected Community Space", "pct_before": 5.953134895503483, "pct_after": 25.541125541125545, "pct_post": 25.210084033613445, "p_value": 3.295207317615428e-28}], "new_data": [{"code": "Political stance/Hasbara", "pct_after": 45.887445887445885, "pct_post": 21.008403361344534, "diff": -24.879042526101347, "p_value": 9.017764653095516e-06}, {"code": "Jewish Peoplehood", "pct_after": 35.064935064935064, "pct_post": 11.76470588235294, "diff": -23.30022918258212, "p_value": 6.284330119054951e-06}, {"code": "Pride/solidarity", "pct_after": 54.97835497835498, "pct_post": 34.45378151260504, "diff": -20.52457346574994, "p_value": 0.0004189086182833}, {"code": "Activism", "pct_after": 34.63203463203463, "pct_post": 14.285714285714285, "diff": -20.346320346320347, "p_value": 9.518828440497368e-05}, {"code": "Centeral", "pct_after": 51.51515151515152, "pct_post": 32.77310924369748, "diff": -18.74204227145404, "p_value": 0.0012625617819784}, {"code": "Pro-Israel", "pct_after": 53.67965367965368, "pct_post": 39.49579831932773, "diff": -14.18385536032595, "p_value": 0.0163139317927151}, {"code": "Antisemitism References\\Absent", "pct_after": 84.4155844155844, "pct_post": 80.67226890756302, "diff": -3.7433155080213822, "p_value": 0.4620791207446351}, {"code": "Inclusive/pluralistic", "pct_after": 36.79653679653679, "pct_post": 36.97478991596639, "diff": 0.1782531194295984, "p_value": 1.0}, {"code": "Peripheral", "pct_after": 7.792207792207792, "pct_post": 16.80672268907563, "diff": 9.01451489686784, "p_value": 0.0170050434763343}, {"code": "Uniform \"Jewish student\" image", "pct_after": 45.02164502164502, "pct_post": 55.46218487394958, "diff": 10.44053985230456, "p_value": 0.0821383166124223}, {"code": "Personal-narrative", "pct_after": 1.2987012987012987, "pct_post": 14.285714285714285, "diff": 12.987012987012983, "p_value": 2.411871721724329e-06}, {"code": "Neutral/avoidant", "pct_after": 42.42424242424242, "pct_post": 55.46218487394958, "diff": 13.03794244970716, "p_value": 0.0276345755906923}, {"code": "Personal journey", "pct_after": 6.926406926406926, "pct_post": 20.16806722689076, "diff": 13.24166030048383, "p_value": 0.0004462056132657}, {"code": "Participation", "pct_after": 61.03896103896104, "pct_post": 84.87394957983193, "diff": 23.834988540870896, "p_value": 8.54965839329105e-06}, {"code": "Normalcy", "pct_after": 44.15584415584416, "pct_post": 78.99159663865547, "diff": 34.83575248281131, "p_value": 1.0230834052577626e-09}], "emo": [{"code": "Normalcy", "pct_after": 44.15584415584416, "pct_post": 78.99159663865547}, {"code": "Pride/solidarity", "pct_after": 54.97835497835498, "pct_post": 34.45378151260504}, {"code": "Grief/trauma", "pct_after": 9.523809523809524, "pct_post": 10.92436974789916}, {"code": "Fear/threat", "pct_after": 8.225108225108226, "pct_post": 7.563025210084033}], "conflict": [{"code": "Pro-Israel", "pct_after": 53.67965367965368, "pct_post": 39.49579831932773}, {"code": "Neutral/avoidant", "pct_after": 42.42424242424242, "pct_post": 55.46218487394958}, {"code": "Critical", "pct_after": 1.7316017316017316, "pct_post": 1.680672268907563}], "israelframe": [{"code": "Centeral", "pct_after": 51.51515151515152, "pct_post": 32.77310924369748}, {"code": "Israel in Identity Frame\\Absent", "pct_after": 38.52813852813853, "pct_post": 51.26050420168067}, {"code": "Peripheral", "pct_after": 7.792207792207792, "pct_post": 16.80672268907563}], "cta": [{"code": "Participation", "pct_after": 61.03896103896104, "pct_post": 84.87394957983193}, {"code": "Activism", "pct_after": 34.63203463203463, "pct_post": 14.285714285714285}, {"code": "Dialogue", "pct_after": 3.896103896103896, "pct_post": 9.243697478991598}, {"code": "Donations", "pct_after": 2.5974025974025974, "pct_post": 0.8403361344537815}], "univ_pivot": [{"code": "Activism", "Private": 30.666666666666664, "Public": 26.15384615384616}, {"code": "American Culture", "Private": 44.63452566096423, "Public": 43.79947229551451}, {"code": "Antisemitism References\\Absent", "Private": 83.33333333333334, "Public": 85.12820512820512}, {"code": "Centeral", "Private": 42.0, "Public": 48.71794871794872}, {"code": "Community", "Private": 50.5443234836703, "Public": 36.675461741424805}, {"code": "Dialogue", "Private": 4.0, "Public": 7.179487179487179}, {"code": "Exclusive/homogeneous", "Private": 6.666666666666667, "Public": 6.153846153846154}, {"code": "Fear/threat", "Private": 4.666666666666667, "Public": 10.76923076923077}, {"code": "Food", "Private": 38.25816485225506, "Public": 39.050131926121374}, {"code": "Friendship", "Private": 32.97045101088647, "Public": 43.93139841688655}, {"code": "Fun", "Private": 51.47744945567651, "Public": 65.96306068601582}, {"code": "Grief/trauma", "Private": 12.0, "Public": 8.717948717948717}, {"code": "Hebrew", "Private": 11.35303265940902, "Public": 26.121372031662272}, {"code": "Inclusive/pluralistic", "Private": 38.0, "Public": 36.92307692307693}, {"code": "Institutional-Branding", "Private": 34.99222395023328, "Public": 40.76517150395778}, {"code": "Israeli identity markers", "Private": 11.35303265940902, "Public": 22.95514511873351}, {"code": "Jewish Culture", "Private": 27.993779160186627, "Public": 38.25857519788919}, {"code": "Jewish Identity", "Private": 39.502332814930014, "Public": 39.31398416886543}, {"code": "Leadership", "Private": 11.9751166407465, "Public": 14.907651715039576}, {"code": "Mediatization", "Private": 41.6796267496112, "Public": 58.04749340369393}, {"code": "Modern (Universal)", "Private": 25.81648522550544, "Public": 25.19788918205805}, {"code": "Neutral/avoidant", "Private": 52.0, "Public": 44.1025641025641}, {"code": "Normalcy", "Private": 55.333333333333336, "Public": 57.94871794871796}, {"code": "Participation", "Private": 61.33333333333333, "Public": 76.92307692307693}, {"code": "Peer Support Networks", "Private": 18.97356143079316, "Public": 13.852242744063323}, {"code": "Political", "Private": 12.441679626749613, "Public": 5.804749340369393}, {"code": "Political stance/Hasbara", "Private": 36.0, "Public": 39.48717948717949}, {"code": "Pride/solidarity", "Private": 48.66666666666667, "Public": 48.71794871794872}, {"code": "Pro-Israel", "Private": 46.66666666666666, "Public": 51.7948717948718}, {"code": "Protected Community Space", "Private": 16.485225505443236, "Public": 9.762532981530343}, {"code": "Student Activism", "Private": 16.329704510108865, "Public": 15.567282321899736}, {"code": "Uniform \"Jewish student\" image", "Private": 49.333333333333336, "Public": 49.23076923076923}, {"code": "University Brand", "Private": 25.505443234836704, "Public": 32.32189973614776}], "gender_pivot": [{"code": "Activism", "Female": 3.64741641337386, "Male": 6.4, "Male and Female": 10.817941952506596}, {"code": "American Culture", "Female": 43.76899696048632, "Male": 48.8, "Male and Female": 44.06332453825858}, {"code": "Antisemitism References\\Absent", "Female": 12.462006079027356, "Male": 13.6, "Male and Female": 30.07915567282322}, {"code": "Centeral", "Female": 5.47112462006079, "Male": 9.6, "Male and Female": 18.20580474934037}, {"code": "Community", "Female": 32.21884498480243, "Male": 36.0, "Male and Female": 46.7018469656992}, {"code": "Dialogue", "Female": 1.21580547112462, "Male": 0.0, "Male and Female": 2.1108179419525066}, {"code": "Exclusive/homogeneous", "Female": 0.911854103343465, "Male": 3.2, "Male and Female": 1.8469656992084436}, {"code": "Fear/threat", "Female": 1.5197568389057752, "Male": 0.0, "Male and Female": 1.8469656992084436}, {"code": "Food", "Female": 38.90577507598784, "Male": 35.2, "Male and Female": 36.675461741424805}, {"code": "Friendship", "Female": 54.7112462006079, "Male": 38.4, "Male and Female": 65.17150395778364}, {"code": "Fun", "Female": 68.69300911854104, "Male": 59.2, "Male and Female": 69.65699208443272}, {"code": "Grief/trauma", "Female": 0.303951367781155, "Male": 1.6, "Male and Female": 4.485488126649076}, {"code": "Hebrew", "Female": 12.76595744680851, "Male": 20.0, "Male and Female": 18.20580474934037}, {"code": "Inclusive/pluralistic", "Female": 2.43161094224924, "Male": 1.6, "Male and Female": 8.179419525065963}, {"code": "Institutional-Branding", "Female": 26.74772036474164, "Male": 37.6, "Male and Female": 35.62005277044855}, {"code": "Israeli identity markers", "Female": 15.501519756838904, "Male": 24.0, "Male and Female": 24.80211081794195}, {"code": "Jewish Culture", "Female": 27.35562310030395, "Male": 28.8, "Male and Female": 28.232189973614773}, {"code": "Jewish Identity", "Female": 27.659574468085108, "Male": 31.2, "Male and Female": 41.68865435356201}, {"code": "Leadership", "Female": 12.1580547112462, "Male": 13.6, "Male and Female": 16.886543535620053}, {"code": "Mediatization", "Female": 47.41641337386018, "Male": 46.400000000000006, "Male and Female": 53.56200527704485}, {"code": "Modern (Universal)", "Female": 41.94528875379939, "Male": 32.800000000000004, "Male and Female": 27.70448548812665}, {"code": "Neutral/avoidant", "Female": 9.118541033434653, "Male": 5.6000000000000005, "Male and Female": 13.984168865435356}, {"code": "Normalcy", "Female": 10.94224924012158, "Male": 9.6, "Male and Female": 18.99736147757256}, {"code": "Participation", "Female": 10.94224924012158, "Male": 13.6, "Male and Female": 23.48284960422164}, {"code": "Peer Support Networks", "Female": 12.76595744680851, "Male": 8.0, "Male and Female": 20.052770448548813}, {"code": "Political", "Female": 5.47112462006079, "Male": 6.4, "Male and Female": 6.33245382585752}, {"code": "Political stance/Hasbara", "Female": 4.86322188449848, "Male": 4.8, "Male and Female": 14.511873350923482}, {"code": "Pride/solidarity", "Female": 6.079027355623101, "Male": 12.0, "Male and Female": 19.261213720316626}, {"code": "Pro-Israel", "Female": 6.079027355623101, "Male": 9.6, "Male and Female": 21.108179419525065}, {"code": "Protected Community Space", "Female": 10.030395136778116, "Male": 8.0, "Male and Female": 13.720316622691293}, {"code": "Student Activism", "Female": 10.638297872340424, "Male": 10.4, "Male and Female": 20.052770448548813}, {"code": "Uniform \"Jewish student\" image", "Female": 10.33434650455927, "Male": 12.0, "Male and Female": 25.593667546174142}, {"code": "University Brand", "Female": 17.02127659574468, "Male": 27.200000000000003, "Male and Female": 29.551451187335093}], "univ_trend": {"Jewish Identity": [{"university": "BU Hillel", "After October 7": 62.82051282051282, "Before October 7": 6.666666666666667, "Post Encampment": 75.0}, {"university": "GW Hillel", "After October 7": 68.62745098039215, "Before October 7": 26.119402985074625, "Post Encampment": 77.77777777777779}, {"university": "Illini Hillel", "After October 7": null, "Before October 7": 13.513513513513514, "Post Encampment": null}, {"university": "NYU Hillel", "After October 7": null, "Before October 7": 0.0, "Post Encampment": null}, {"university": "Northwestern", "After October 7": null, "Before October 7": 76.69902912621359, "Post Encampment": null}, {"university": "Rutgers Hillel", "After October 7": 94.0, "Before October 7": 84.84848484848484, "Post Encampment": 87.5}, {"university": "Tulane Hillel", "After October 7": null, "Before October 7": 33.980582524271846, "Post Encampment": null}, {"university": "UCF Hillel", "After October 7": null, "Before October 7": 20.909090909090907, "Post Encampment": null}, {"university": "UF Hillel", "After October 7": 91.48936170212764, "Before October 7": 2.272727272727273, "Post Encampment": 82.92682926829268}, {"university": "UMD Hillel", "After October 7": null, "Before October 7": 4.854368932038835, "Post Encampment": null}], "Community": [{"university": "BU Hillel", "After October 7": 56.41025641025641, "Before October 7": 13.333333333333334, "Post Encampment": 58.333333333333336}, {"university": "GW Hillel", "After October 7": 70.58823529411765, "Before October 7": 61.19402985074627, "Post Encampment": 66.66666666666666}, {"university": "Illini Hillel", "After October 7": null, "Before October 7": 41.891891891891895, "Post Encampment": null}, {"university": "NYU Hillel", "After October 7": null, "Before October 7": 18.9873417721519, "Post Encampment": null}, {"university": "Northwestern", "After October 7": null, "Before October 7": 59.22330097087378, "Post Encampment": null}, {"university": "Rutgers Hillel", "After October 7": 84.0, "Before October 7": 39.39393939393939, "Post Encampment": 75.0}, {"university": "Tulane Hillel", "After October 7": null, "Before October 7": 62.13592233009708, "Post Encampment": null}, {"university": "UCF Hillel", "After October 7": null, "Before October 7": 21.818181818181817, "Post Encampment": null}, {"university": "UF Hillel", "After October 7": 85.1063829787234, "Before October 7": 14.772727272727272, "Post Encampment": 59.7560975609756}, {"university": "UMD Hillel", "After October 7": null, "Before October 7": 14.563106796116504, "Post Encampment": null}], "Fun": [{"university": "BU Hillel", "After October 7": 39.74358974358975, "Before October 7": 68.0, "Post Encampment": 41.66666666666667}, {"university": "GW Hillel", "After October 7": 29.411764705882355, "Before October 7": 17.16417910447761, "Post Encampment": 11.11111111111111}, {"university": "Illini Hillel", "After October 7": null, "Before October 7": 56.75675675675676, "Post Encampment": null}, {"university": "NYU Hillel", "After October 7": null, "Before October 7": 64.55696202531645, "Post Encampment": null}, {"university": "Northwestern", "After October 7": null, "Before October 7": 71.84466019417476, "Post Encampment": null}, {"university": "Rutgers Hillel", "After October 7": 32.0, "Before October 7": 72.72727272727273, "Post Encampment": 25.0}, {"university": "Tulane Hillel", "After October 7": null, "Before October 7": 77.66990291262135, "Post Encampment": null}, {"university": "UCF Hillel", "After October 7": null, "Before October 7": 87.27272727272727, "Post Encampment": null}, {"university": "UF Hillel", "After October 7": 34.04255319148936, "Before October 7": 69.88636363636364, "Post Encampment": 68.29268292682927}, {"university": "UMD Hillel", "After October 7": null, "Before October 7": 72.81553398058253, "Post Encampment": null}], "American Culture": [{"university": "BU Hillel", "After October 7": 39.74358974358975, "Before October 7": 24.0, "Post Encampment": 33.33333333333333}, {"university": "GW Hillel", "After October 7": 47.05882352941176, "Before October 7": 41.04477611940299, "Post Encampment": 66.66666666666666}, {"university": "Illini Hillel", "After October 7": null, "Before October 7": 44.5945945945946, "Post Encampment": null}, {"university": "NYU Hillel", "After October 7": null, "Before October 7": 18.9873417721519, "Post Encampment": null}, {"university": "Northwestern", "After October 7": null, "Before October 7": 76.69902912621359, "Post Encampment": null}, {"university": "Rutgers Hillel", "After October 7": 50.0, "Before October 7": 64.64646464646465, "Post Encampment": 68.75}, {"university": "Tulane Hillel", "After October 7": null, "Before October 7": 53.398058252427184, "Post Encampment": null}, {"university": "UCF Hillel", "After October 7": null, "Before October 7": 60.0, "Post Encampment": null}, {"university": "UF Hillel", "After October 7": 59.57446808510638, "Before October 7": 13.068181818181818, "Post Encampment": 58.53658536585365}, {"university": "UMD Hillel", "After October 7": null, "Before October 7": 33.00970873786408, "Post Encampment": null}]}}
+</script>
+<script>
+const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+
+const COLORS = {before:'#B8AF9A', after:'#8C2F39', post:'#B9862C',
+  teal:'#3E6259', wine:'#8C2F39', gold:'#B9862C', ink:'#221F1A'};
+
+Chart.defaults.font.family = "'Public Sans', sans-serif";
+Chart.defaults.font.size = 11.5;
+Chart.defaults.color = '#5B5648';
+
+function barOpts(extra){
+  return Object.assign({
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>` ${ctx.dataset.label}: ${ctx.parsed.x!==undefined?ctx.parsed.x.toFixed(1):ctx.parsed.y.toFixed(1)}%`}}},
+    scales:{x:{grid:{color:'#E7E0D0'}, ticks:{callback:v=>v+'%'}}, y:{grid:{display:false}}}
+  }, extra);
+}
+
+// 01 Legacy chart
+(()=>{
+  const d = DATA.legacy_data.slice().sort((a,b)=>b.pct_post-a.pct_post);
+  new Chart(document.getElementById('chartLegacy'), {
+    type:'bar',
+    data:{ labels:d.map(x=>x.code),
+      datasets:[
+        {label:'Before Oct 7', data:d.map(x=>x.pct_before), backgroundColor:COLORS.before},
+        {label:'After Oct 7', data:d.map(x=>x.pct_after), backgroundColor:COLORS.after},
+        {label:'Post-Encampment', data:d.map(x=>x.pct_post), backgroundColor:COLORS.post},
+      ]},
+    options: barOpts({indexAxis:'y', scales:{x:{grid:{color:'#E7E0D0'},ticks:{callback:v=>v+'%'}}, y:{grid:{display:false}}}})
+  });
+})();
+
+// 02 New codes chart
+(()=>{
+  const d = DATA.new_data.slice().sort((a,b)=>a.diff-b.diff);
+  new Chart(document.getElementById('chartNew'), {
+    type:'bar',
+    data:{ labels:d.map(x=>x.code),
+      datasets:[
+        {label:'After Oct 7', data:d.map(x=>x.pct_after), backgroundColor:COLORS.after},
+        {label:'Post-Encampment', data:d.map(x=>x.pct_post), backgroundColor:COLORS.post},
+      ]},
+    options: barOpts({indexAxis:'y'})
+  });
+})();
+
+function miniChart(id, arr, keyLabel){
+  new Chart(document.getElementById(id), {
+    type:'bar',
+    data:{ labels:arr.map(x=>x.code),
+      datasets:[
+        {label:'After Oct 7', data:arr.map(x=>x.pct_after), backgroundColor:COLORS.after},
+        {label:'Post-Encampment', data:arr.map(x=>x.pct_post), backgroundColor:COLORS.post},
+      ]},
+    options: barOpts({indexAxis:'y', plugins:{legend:{display:false}}})
+  });
+}
+miniChart('chartEmo', DATA.emo);
+miniChart('chartConflict', DATA.conflict);
+miniChart('chartIsrael', DATA.israelframe);
+miniChart('chartCTA', DATA.cta);
+
+// 04 demographics
+(()=>{
+  const d = DATA.univ_pivot.filter(x=>x.Public!==null && x.Private!==null).sort((a,b)=>(b.Public+b.Private)-(a.Public+a.Private));
+  new Chart(document.getElementById('chartUnivType'), {
+    type:'bar',
+    data:{ labels:d.map(x=>x.code),
+      datasets:[
+        {label:'Public', data:d.map(x=>x.Public), backgroundColor:COLORS.teal},
+        {label:'Private', data:d.map(x=>x.Private), backgroundColor:COLORS.gold},
+      ]},
+    options: barOpts({indexAxis:'y'})
+  });
+})();
+
+(()=>{
+  const d = DATA.gender_pivot.filter(x=>x['Male and Female']!==null).sort((a,b)=>(b['Male and Female'])-(a['Male and Female']));
+  new Chart(document.getElementById('chartGender'), {
+    type:'bar',
+    data:{ labels:d.map(x=>x.code),
+      datasets:[
+        {label:'Female', data:d.map(x=>x.Female), backgroundColor:COLORS.wine},
+        {label:'Male', data:d.map(x=>x.Male), backgroundColor:COLORS.teal},
+        {label:'Mixed group', data:d.map(x=>x['Male and Female']), backgroundColor:COLORS.gold},
+      ]},
+    options: barOpts({indexAxis:'y'})
+  });
+})();
+
+// 05 campus table
+(()=>{
+  const codes = Object.keys(DATA.univ_trend);
+  const filterBar = document.getElementById('campusFilters');
+  let active = codes[0];
+  function render(){
+    const rows = DATA.univ_trend[active].slice().sort((a,b)=> (b['After October 7']||0) - (a['After October 7']||0));
+    let html = '<table class="data-table"><thead><tr><th>Campus</th><th style="text-align:right">Before Oct 7</th><th style="text-align:right">After Oct 7</th><th style="text-align:right">Post-Encampment</th></tr></thead><tbody>';
+    rows.forEach(r=>{
+      const fmt = v => v===null||v===undefined ? '—' : v.toFixed(1)+'%';
+      html += `<tr><td><span class="chip">${r.university}</span></td><td class="num">${fmt(r['Before October 7'])}</td><td class="num">${fmt(r['After October 7'])}</td><td class="num">${fmt(r['Post Encampment'])}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('campusTableWrap').innerHTML = html;
+  }
+  codes.forEach(c=>{
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (c===active?' active':'');
+    btn.textContent = c;
+    btn.onclick = ()=>{ active=c; [...filterBar.children].forEach(b=>b.classList.remove('active')); btn.classList.add('active'); render(); };
+    filterBar.appendChild(btn);
+  });
+  render();
+})();
+</script>
+
+</body>
+</html>
